@@ -289,6 +289,31 @@ li { margin-bottom: .35em; }
 .producto-medida { font-size: .88rem; color: var(--gris); margin: 0; }
 .producto-cuerpo .btn { margin-top: auto; }
 
+/* Piezas con varios colores: la foto pasa de un color a otro. */
+[data-colores] .producto-figura { overflow: hidden; }
+.colores-pista { display: flex; transition: transform .35s ease; }
+.colores-pista img { flex: 0 0 100%; }
+.colores-flecha {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 1;
+  width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0 0 3px;
+  background: rgba(255,255,255,.92); color: var(--tinta); box-shadow: var(--sombra);
+  font-size: 1.6rem; line-height: 1; cursor: pointer; opacity: 0; transition: opacity var(--trans);
+}
+.colores-flecha.ant { left: 10px; }
+.colores-flecha.sig { right: 10px; }
+.producto-tarjeta:hover .colores-flecha, .colores-flecha:focus-visible { opacity: 1; }
+@media (hover: none) { .colores-flecha { opacity: .9; } }
+.colores-muestras { display: flex; flex-wrap: wrap; gap: 8px; }
+.colores-muestra {
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; padding: 0; cursor: pointer;
+  background: var(--crema-2) center / cover; box-shadow: 0 0 0 1.5px var(--gris-claro);
+  transition: box-shadow var(--trans);
+}
+.colores-muestra:hover { box-shadow: 0 0 0 1.5px var(--tinta-suave); }
+.colores-muestra[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--terracota); }
+.colores-nombre { font-size: .88rem; color: var(--gris); margin: 0; }
+.colores-nombre strong { color: var(--tinta); font-weight: 600; }
+
 /* ---------- Filtros ---------- */
 .filtros {
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;

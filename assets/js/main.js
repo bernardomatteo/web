@@ -52,6 +52,10 @@
     try { localStorage.setItem(CLAVE, JSON.stringify(lista)); } catch (e) { /* modo privado */ }
   };
 
+  // Una pieza con colores se puede pedir en mas de uno: cada color es un item aparte.
+  const mismoItem = (it, slug, color) => it.slug === slug && (it.color || '') === (color || '');
+  const colorDe = (p, nombre) => (p.colores || []).find(c => c.nombre === nombre);
+
   function actualizarContador() {
     const total = leerLista().length;
     $$('.contador').forEach(el => { el.textContent = String(total); });
@@ -69,7 +73,7 @@
       const p = PRODUCTOS.find(pr => pr.slug === it.slug);
       if (!p) return '- ' + it.slug;
       const valor = p.precioHasta ? precio(p.precio) + ' a ' + precio(p.precioHasta) : precio(p.precio);
-      return '- ' + p.nombre + ' (' + p.medida + ') ' + valor;
+      return '- ' + p.nombre + (it.color ? ', color ' + it.color : '') + ' (' + p.medida + ') ' + valor;
     });
     return 'Hola Bernardo! Me interesan estas piezas:\n' + lineas.join('\n') +
            '\n\nQuedo a la espera de informacion sobre disponibilidad y envio.';
@@ -101,8 +105,9 @@
 
       const li = document.createElement('li');
 
+      const color = colorDe(p, it.color);
       const img = document.createElement('img');
-      img.src = 'assets/img/productos/' + p.img;
+      img.src = 'assets/img/productos/' + (color ? color.img : p.img);
       img.alt = p.nombre;
       img.loading = 'lazy';
 
@@ -110,16 +115,16 @@
       const nom = document.createElement('strong');
       nom.textContent = p.nombre;
       const det = document.createElement('span');
-      det.textContent = valor;
+      det.textContent = (it.color ? 'Color ' + it.color + ' · ' : '') + valor;
       info.append(nom, det);
 
       const quitar = document.createElement('button');
       quitar.type = 'button';
       quitar.className = 'quitar';
       quitar.innerHTML = '&times;';
-      quitar.setAttribute('aria-label', 'Quitar ' + p.nombre + ' de la consulta');
+      quitar.setAttribute('aria-label', 'Quitar ' + p.nombre + (it.color ? ' ' + it.color : '') + ' de la consulta');
       quitar.addEventListener('click', () => {
-        guardarLista(leerLista().filter(x => x.slug !== p.slug));
+        guardarLista(leerLista().filter(x => !mismoItem(x, it.slug, it.color)));
         actualizarContador();
         dibujarPanel();
         marcarBotones();
@@ -143,9 +148,9 @@
   }
 
   function marcarBotones() {
-    const enLista = leerLista().map(x => x.slug);
+    const lista = leerLista();
     $$('[data-agregar]').forEach(btn => {
-      const dentro = enLista.indexOf(btn.dataset.agregar) !== -1;
+      const dentro = lista.some(x => mismoItem(x, btn.dataset.agregar, btn.dataset.color));
       btn.textContent = dentro ? 'En tu consulta' : 'Agregar a la consulta';
       btn.classList.toggle('btn-primario', dentro);
       btn.classList.toggle('btn-borde', !dentro);
@@ -178,11 +183,12 @@
       const btn = ev.target.closest('[data-agregar]');
       if (!btn) return;
       const slug = btn.dataset.agregar;
+      const color = btn.dataset.color || '';
       const lista = leerLista();
-      if (lista.some(x => x.slug === slug)) {
+      if (lista.some(x => mismoItem(x, slug, color))) {
         abrirPanel();
       } else {
-        lista.push({ slug: slug });
+        lista.push(color ? { slug: slug, color: color } : { slug: slug });
         guardarLista(lista);
         actualizarContador();
         marcarBotones();
@@ -202,20 +208,74 @@
       ? '<span class="desde">Desde</span> ' + precio(p.precio) + ' <span class="desde">hasta</span> ' + precio(p.precioHasta)
       : precio(p.precio);
 
+    // Con colores, la foto es un carrusel (una por color) y debajo del nombre van las muestras.
+    const colores = p.colores && p.colores.length > 1 ? p.colores : null;
+    const foto = (img, alt) => '<img src="assets/img/productos/' + img + '" alt="' + alt + '" loading="lazy" width="600" height="600">';
+
     return '<li class="producto" data-cat="' + p.cat + '">' +
-      '<article class="producto-tarjeta">' +
+      '<article class="producto-tarjeta"' + (colores ? ' data-colores data-color-actual="0"' : '') + '>' +
         '<figure class="producto-figura">' +
-          '<img src="assets/img/productos/' + p.img + '" alt="' + p.nombre + '" loading="lazy" width="600" height="600">' +
+          (colores
+            ? '<div class="colores-pista">' + colores.map(c => foto(c.img, p.nombre + ', color ' + c.nombre)).join('') + '</div>' +
+              '<button type="button" class="colores-flecha ant" data-paso-color="-1" aria-label="Color anterior">&lsaquo;</button>' +
+              '<button type="button" class="colores-flecha sig" data-paso-color="1" aria-label="Color siguiente">&rsaquo;</button>'
+            : foto(p.img, p.nombre)) +
           '<span class="producto-cat">' + nombreCat(p.cat) + '</span>' +
         '</figure>' +
         '<div class="producto-cuerpo">' +
           '<h3>' + p.nombre + '</h3>' +
           '<p class="producto-medida">' + p.medida + '</p>' +
+          (colores
+            ? '<div class="colores-muestras" role="group" aria-label="Colores">' + colores.map((c, i) =>
+                '<button type="button" class="colores-muestra" data-ir-color="' + i + '" aria-pressed="' + (i === 0) + '" ' +
+                'title="' + c.nombre + '" aria-label="Color ' + c.nombre + '" style="background-image:url(\'assets/img/productos/' + c.img + '\')"></button>'
+              ).join('') + '</div>' +
+              '<p class="colores-nombre">Color: <strong>' + colores[0].nombre + '</strong></p>'
+            : '') +
           '<p class="producto-precio">' + valor + '</p>' +
-          '<button type="button" class="btn btn-borde btn-sm" data-agregar="' + p.slug + '">Agregar a la consulta</button>' +
+          '<button type="button" class="btn btn-borde btn-sm" data-agregar="' + p.slug + '"' +
+            (colores ? ' data-color="' + colores[0].nombre + '"' : '') + '>Agregar a la consulta</button>' +
         '</div>' +
       '</article>' +
     '</li>';
+  }
+
+  function mostrarColor(tarjeta, i) {
+    const p = PRODUCTOS.find(x => x.slug === tarjeta.querySelector('[data-agregar]').dataset.agregar);
+    const n = p.colores.length;
+    i = (i + n) % n;
+    tarjeta.dataset.colorActual = String(i);
+    $('.colores-pista', tarjeta).style.transform = 'translateX(-' + i * 100 + '%)';
+    $$('.colores-muestra', tarjeta).forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    $('.colores-nombre strong', tarjeta).textContent = p.colores[i].nombre;
+    $('[data-agregar]', tarjeta).dataset.color = p.colores[i].nombre;
+    marcarBotones();
+  }
+
+  function iniciarColores() {
+    document.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-paso-color], [data-ir-color]');
+      const tarjeta = b && b.closest('[data-colores]');
+      if (!tarjeta) return;
+      const actual = Number(tarjeta.dataset.colorActual);
+      mostrarColor(tarjeta, b.dataset.irColor !== undefined ? Number(b.dataset.irColor) : actual + Number(b.dataset.pasoColor));
+    });
+
+    // En el celular tambien se cambia de color deslizando la foto.
+    let inicio = null;
+    document.addEventListener('touchstart', (ev) => {
+      const pista = ev.target.closest('[data-colores] .producto-figura');
+      inicio = pista ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY, pista: pista } : null;
+    }, { passive: true });
+    document.addEventListener('touchend', (ev) => {
+      if (!inicio) return;
+      const dx = ev.changedTouches[0].clientX - inicio.x;
+      const dy = ev.changedTouches[0].clientY - inicio.y;
+      const tarjeta = inicio.pista.closest('[data-colores]');
+      inicio = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      mostrarColor(tarjeta, Number(tarjeta.dataset.colorActual) + (dx < 0 ? 1 : -1));
+    });
   }
 
   function iniciarCatalogo() {
@@ -400,6 +460,7 @@
     document.addEventListener('destacados:actualizar', iniciarDestacados);
     iniciarCatalogo();
     iniciarConsulta();
+    iniciarColores();
     iniciarGaleria();
     iniciarLightbox();
     iniciarFormulario();
