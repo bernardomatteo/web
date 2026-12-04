@@ -17,8 +17,11 @@ const CATEGORIAS = [
   { id: 'todos', nombre: 'Todos' },
   { id: 'azulejos', nombre: 'Azulejos' },
   { id: 'cuadros', nombre: 'Cuadros' },
-  { id: 'cuadros-grandes', nombre: 'Cuadros Grandes' },
-  { id: 'logos', nombre: 'Logos' }
+  { id: 'logos', nombre: 'Murales / Logos' },
+  { id: 'vajilla', nombre: 'Vajilla' },
+  { id: 'objetos', nombre: 'Objetos y Deco' },
+  { id: 'numeros', nombre: 'Números de Puerta' },
+  { id: 'hogares', nombre: 'Hogares y Establecimientos' }
 ];
 /* Galeria. coleccion: 'logos' | 'casas' (una pieza puede estar en ambas).
    Generada por admin-galeria.html el 14/11/2026 18:54. */

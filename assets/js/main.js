@@ -45,16 +45,45 @@
   const CLAVE = 'bm-consulta';
 
   const leerLista = () => {
-    try { return JSON.parse(localStorage.getItem(CLAVE)) || []; }
+    let lista;
+    try { lista = JSON.parse(localStorage.getItem(CLAVE)) || []; }
     catch (e) { return []; }
+    return normalizarLista(lista);
   };
   const guardarLista = (lista) => {
     try { localStorage.setItem(CLAVE, JSON.stringify(lista)); } catch (e) { /* modo privado */ }
   };
 
-  // Una pieza con colores se puede pedir en mas de uno: cada color es un item aparte.
-  const mismoItem = (it, slug, color) => it.slug === slug && (it.color || '') === (color || '');
+  // Una pieza con colores o medidas se puede pedir en mas de una version:
+  // cada combinacion de color y medida es un item aparte.
+  const mismoItem = (it, slug, color, medida) =>
+    it.slug === slug && (it.color || '') === (color || '') && (it.medida || '') === (medida || '');
   const colorDe = (p, nombre) => (p.colores || []).find(c => c.nombre === nombre);
+  const medidaDe = (p, nombre) => (p.medidas || []).find(m => m.nombre === nombre);
+  const tieneColores = (p) => !!(p.colores && p.colores.length > 1);
+  const tieneMedidas = (p) => !!(p.medidas && p.medidas.length > 1);
+
+  // Los items guardados antes de que la pieza tuviera colores o medidas (o con
+  // uno que ya no existe) pasan a la primera opcion, sin repetirse.
+  function normalizarLista(lista) {
+    const salida = [];
+    lista.forEach(it => {
+      const p = PRODUCTOS.find(pr => pr.slug === it.slug);
+      if (!p) return;
+      const nuevo = { slug: it.slug };
+      if (tieneColores(p)) nuevo.color = colorDe(p, it.color) ? it.color : p.colores[0].nombre;
+      if (tieneMedidas(p)) nuevo.medida = medidaDe(p, it.medida) ? it.medida : p.medidas[0].nombre;
+      if (!salida.some(x => mismoItem(x, nuevo.slug, nuevo.color, nuevo.medida))) salida.push(nuevo);
+    });
+    return salida;
+  }
+
+  // Precio de un item: el de su medida, o el de la pieza.
+  function valorItem(p, it, separador) {
+    const m = medidaDe(p, it.medida);
+    if (m) return precio(m.precio);
+    return p.precioHasta ? precio(p.precio) + separador + precio(p.precioHasta) : precio(p.precio);
+  }
 
   function actualizarContador() {
     const total = leerLista().length;
@@ -72,8 +101,8 @@
     const lineas = lista.map(it => {
       const p = PRODUCTOS.find(pr => pr.slug === it.slug);
       if (!p) return '- ' + it.slug;
-      const valor = p.precioHasta ? precio(p.precio) + ' a ' + precio(p.precioHasta) : precio(p.precio);
-      return '- ' + p.nombre + (it.color ? ', color ' + it.color : '') + ' (' + p.medida + ') ' + valor;
+      return '- ' + p.nombre + (it.color ? ', color ' + it.color : '') +
+        ' (' + p.medida + (it.medida ? ' ' + it.medida : '') + ') ' + valorItem(p, it, ' a ');
     });
     return 'Hola Bernardo! Me interesan estas piezas:\n' + lineas.join('\n') +
            '\n\nQuedo a la espera de informacion sobre disponibilidad y envio.';
@@ -99,9 +128,7 @@
     lista.forEach(it => {
       const p = PRODUCTOS.find(pr => pr.slug === it.slug);
       if (!p) return;
-      const valor = p.precioHasta
-        ? precio(p.precio) + ' - ' + precio(p.precioHasta)
-        : precio(p.precio);
+      const valor = valorItem(p, it, ' - ');
 
       const li = document.createElement('li');
 
@@ -115,16 +142,16 @@
       const nom = document.createElement('strong');
       nom.textContent = p.nombre;
       const det = document.createElement('span');
-      det.textContent = (it.color ? 'Color ' + it.color + ' · ' : '') + valor;
+      det.textContent = [it.color ? 'Color ' + it.color : '', it.medida || '', valor].filter(Boolean).join(' · ');
       info.append(nom, det);
 
       const quitar = document.createElement('button');
       quitar.type = 'button';
       quitar.className = 'quitar';
       quitar.innerHTML = '&times;';
-      quitar.setAttribute('aria-label', 'Quitar ' + p.nombre + (it.color ? ' ' + it.color : '') + ' de la consulta');
+      quitar.setAttribute('aria-label', 'Quitar ' + [p.nombre, it.color, it.medida].filter(Boolean).join(' ') + ' de la consulta');
       quitar.addEventListener('click', () => {
-        guardarLista(leerLista().filter(x => !mismoItem(x, it.slug, it.color)));
+        guardarLista(leerLista().filter(x => !mismoItem(x, it.slug, it.color, it.medida)));
         actualizarContador();
         dibujarPanel();
         marcarBotones();
@@ -150,7 +177,7 @@
   function marcarBotones() {
     const lista = leerLista();
     $$('[data-agregar]').forEach(btn => {
-      const dentro = lista.some(x => mismoItem(x, btn.dataset.agregar, btn.dataset.color));
+      const dentro = lista.some(x => mismoItem(x, btn.dataset.agregar, btn.dataset.color, btn.dataset.medida));
       btn.textContent = dentro ? 'En tu consulta' : 'Agregar a la consulta';
       btn.classList.toggle('btn-primario', dentro);
       btn.classList.toggle('btn-borde', !dentro);
@@ -184,11 +211,15 @@
       if (!btn) return;
       const slug = btn.dataset.agregar;
       const color = btn.dataset.color || '';
+      const medida = btn.dataset.medida || '';
       const lista = leerLista();
-      if (lista.some(x => mismoItem(x, slug, color))) {
+      if (lista.some(x => mismoItem(x, slug, color, medida))) {
         abrirPanel();
       } else {
-        lista.push(color ? { slug: slug, color: color } : { slug: slug });
+        const item = { slug: slug };
+        if (color) item.color = color;
+        if (medida) item.medida = medida;
+        lista.push(item);
         guardarLista(lista);
         actualizarContador();
         marcarBotones();
@@ -209,7 +240,9 @@
       : precio(p.precio);
 
     // Con colores, la foto es un carrusel (una por color) y debajo del nombre van las muestras.
-    const colores = p.colores && p.colores.length > 1 ? p.colores : null;
+    const colores = tieneColores(p) ? p.colores : null;
+    // Con medidas, se elige una y el precio es el de esa medida.
+    const medidas = tieneMedidas(p) ? p.medidas : null;
     const foto = (img, alt) => '<img src="assets/img/productos/' + img + '" alt="' + alt + '" loading="lazy" width="600" height="600">';
 
     return '<li class="producto" data-cat="' + p.cat + '">' +
@@ -232,9 +265,15 @@
               ).join('') + '</div>' +
               '<p class="colores-nombre">Color: <strong>' + colores[0].nombre + '</strong></p>'
             : '') +
-          '<p class="producto-precio">' + valor + '</p>' +
+          (medidas
+            ? '<div class="medidas-opciones" role="group" aria-label="Medidas">' + medidas.map((md, i) =>
+                '<button type="button" data-ir-medida="' + i + '" aria-pressed="' + (i === 0) + '">' + md.nombre + '</button>'
+              ).join('') + '</div>'
+            : '') +
+          '<p class="producto-precio">' + (medidas ? precio(medidas[0].precio) : valor) + '</p>' +
           '<button type="button" class="btn btn-borde btn-sm" data-agregar="' + p.slug + '"' +
-            (colores ? ' data-color="' + colores[0].nombre + '"' : '') + '>Agregar a la consulta</button>' +
+            (colores ? ' data-color="' + colores[0].nombre + '"' : '') +
+            (medidas ? ' data-medida="' + medidas[0].nombre + '"' : '') + '>Agregar a la consulta</button>' +
         '</div>' +
       '</article>' +
     '</li>';
@@ -252,7 +291,20 @@
     marcarBotones();
   }
 
+  function mostrarMedida(tarjeta, i) {
+    const btn = $('[data-agregar]', tarjeta);
+    const p = PRODUCTOS.find(x => x.slug === btn.dataset.agregar);
+    $$('[data-ir-medida]', tarjeta).forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    $('.producto-precio', tarjeta).textContent = precio(p.medidas[i].precio);
+    btn.dataset.medida = p.medidas[i].nombre;
+    marcarBotones();
+  }
+
   function iniciarColores() {
+    document.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-ir-medida]');
+      if (b) mostrarMedida(b.closest('.producto-tarjeta'), Number(b.dataset.irMedida));
+    });
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-paso-color], [data-ir-color]');
       const tarjeta = b && b.closest('[data-colores]');

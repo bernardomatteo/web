@@ -314,6 +314,15 @@ li { margin-bottom: .35em; }
 .colores-nombre { font-size: .88rem; color: var(--gris); margin: 0; }
 .colores-nombre strong { color: var(--tinta); font-weight: 600; }
 
+/* Piezas en varias medidas: se elige una y el precio cambia. */
+.medidas-opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+.medidas-opciones button {
+  padding: .3em .85em; border-radius: 50px; border: 1.5px solid var(--gris-claro); background: #fff;
+  font: inherit; font-size: .84rem; color: var(--tinta-suave); cursor: pointer; transition: all var(--trans);
+}
+.medidas-opciones button:hover { border-color: var(--terracota); }
+.medidas-opciones button[aria-pressed="true"] { background: var(--terracota); border-color: var(--terracota); color: #fff; font-weight: 600; }
+
 /* ---------- Filtros ---------- */
 .filtros {
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;

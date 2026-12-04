@@ -1,18 +1,20 @@
 /* ===========================================================
    Catalogo de piezas.
-   Generado por admin.html el 30/10/2026, 12:31:04 a. m..
+   Generado por admin.html el 4/12/2026, 7:58:11 p. m..
    Se puede editar a mano respetando el formato.
    =========================================================== */
 
-/* precio: numero en pesos uruguayos. precioHasta: opcional, rango por variante. */
+/* precio: numero en pesos uruguayos. precioHasta: opcional, rango de precios.
+   colores: opcional, una foto por color; el primero es la foto principal (img).
+   medidas: opcional, cada medida con su precio; precio es el de la primera. */
 const PRODUCTOS = [
-  { slug: "andujar", nombre: "Andújar", cat: "azulejos", precio: 150, precioHasta: 270, medida: "Azulejo 10 x 10 cm", img: "andujar.jpg" },
-  { slug: "aranjuez", nombre: "Aranjuez", cat: "azulejos", precio: 150, precioHasta: 270, medida: "Azulejo 10 x 10 cm", img: "aranjuez.jpg" },
-  { slug: "florencia", nombre: "Florencia", cat: "azulejos", precio: 150, precioHasta: 270, medida: "Azulejo 10 x 10 cm", img: "florencia.jpg" },
-  { slug: "grecco", nombre: "Grecco", cat: "azulejos", precio: 150, precioHasta: 270, medida: "Azulejo 10 x 10 cm", img: "grecco.jpg" },
-  { slug: "maria-bonita", nombre: "María Bonita", cat: "azulejos", precio: 150, precioHasta: 270, medida: "Azulejo 10 x 10 cm", img: "maria-bonita.jpg" },
-  { slug: "maxima", nombre: "Máxima", cat: "azulejos", precio: 150, precioHasta: 270, medida: "Azulejo 10 x 10 cm", img: "maxima.jpg" },
-  { slug: "mediterraneo", nombre: "Mediterráneo", cat: "azulejos", precio: 150, precioHasta: 270, medida: "Azulejo 10 x 10 cm", img: "mediterraneo.jpg" },
+  { slug: "andujar", nombre: "Andújar", cat: "azulejos", precio: 150, medida: "Azulejo", img: "andujar.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "aranjuez", nombre: "Aranjuez", cat: "azulejos", precio: 150, medida: "Azulejo", img: "aranjuez.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "florencia", nombre: "Florencia", cat: "azulejos", precio: 150, medida: "Azulejo", img: "florencia.jpg", colores: [{ nombre: "Azul", img: "florencia.jpg" }, { nombre: "Rosa", img: "florencia-rosa-mx9l42jm1.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "grecco", nombre: "Grecco", cat: "azulejos", precio: 150, medida: "Azulejo", img: "grecco.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "maria-bonita", nombre: "María Bonita", cat: "azulejos", precio: 150, medida: "Azulejo", img: "maria-bonita.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "maxima", nombre: "Máxima", cat: "azulejos", precio: 150, medida: "Azulejo", img: "maxima.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "mediterraneo", nombre: "Mediterráneo", cat: "azulejos", precio: 150, medida: "Azulejo", img: "mediterraneo.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "primavera", nombre: "Primavera", cat: "azulejos", precio: 270, medida: "Azulejo 15 x 15 cm", img: "primavera.jpg" },
   { slug: "sacramento", nombre: "Sacramento", cat: "azulejos", precio: 270, medida: "Azulejo 15 x 15 cm", img: "sacramento.jpg" },
   { slug: "barcas", nombre: "Barcas", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "barcas.jpg" },
@@ -23,7 +25,7 @@ const PRODUCTOS = [
   { slug: "peces", nombre: "Peces", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "peces.jpg" },
   { slug: "puerto-de-montevideo", nombre: "Puerto de Montevideo", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "puerto-de-montevideo.jpg" },
   { slug: "sombras-mujer-y-caballo", nombre: "Sombras Mujer y Caballo", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "sombras-mujer-y-caballo.jpg" },
-  { slug: "escudo-de-uruguay", nombre: "Escudo de Uruguay", cat: "cuadros-grandes", precio: 2900, medida: "Cuadro grande", img: "escudo-de-uruguay.jpg" },
-  { slug: "sol-uruguayo", nombre: "Sol Uruguayo", cat: "cuadros-grandes", precio: 2900, medida: "Cuadro grande", img: "sol-uruguayo.jpg" },
+  { slug: "escudo-de-uruguay", nombre: "Escudo de Uruguay", cat: "cuadros", precio: 2900, medida: "Cuadro grande", img: "escudo-de-uruguay.jpg" },
+  { slug: "sol-uruguayo", nombre: "Sol Uruguayo", cat: "cuadros", precio: 2900, medida: "Cuadro grande", img: "sol-uruguayo.jpg" },
   { slug: "logo-60x60", nombre: "Logo 60 x 60 centímetros", cat: "logos", precio: 7600, medida: "60 x 60 cm - a pedido", img: "logo-60x60.jpg" }
 ];
