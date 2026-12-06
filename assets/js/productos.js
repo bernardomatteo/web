@@ -1,6 +1,6 @@
 /* ===========================================================
    Catalogo de piezas.
-   Generado por admin.html el 4/12/2026, 7:58:11 p. m..
+   Generado por admin.html el 6/12/2026, 8:30:57 p. m..
    Se puede editar a mano respetando el formato.
    =========================================================== */
 
@@ -9,7 +9,7 @@
    medidas: opcional, cada medida con su precio; precio es el de la primera. */
 const PRODUCTOS = [
   { slug: "andujar", nombre: "Andújar", cat: "azulejos", precio: 150, medida: "Azulejo", img: "andujar.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
-  { slug: "aranjuez", nombre: "Aranjuez", cat: "azulejos", precio: 150, medida: "Azulejo", img: "aranjuez.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "aranjuez", nombre: "Aranjuez", cat: "azulejos", precio: 150, medida: "Azulejo", img: "aranjuez.jpg", colores: [{ nombre: "Refencia - Clasico", img: "aranjuez.jpg" }, { nombre: "Clasico", img: "aranjuez-clasico-mxch35311.jpg" }, { nombre: "Negro", img: "aranjuez-negro-mxch35312.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "florencia", nombre: "Florencia", cat: "azulejos", precio: 150, medida: "Azulejo", img: "florencia.jpg", colores: [{ nombre: "Azul", img: "florencia.jpg" }, { nombre: "Rosa", img: "florencia-rosa-mx9l42jm1.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "grecco", nombre: "Grecco", cat: "azulejos", precio: 150, medida: "Azulejo", img: "grecco.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "maria-bonita", nombre: "María Bonita", cat: "azulejos", precio: 150, medida: "Azulejo", img: "maria-bonita.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
