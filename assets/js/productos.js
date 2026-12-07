@@ -1,6 +1,6 @@
 /* ===========================================================
    Catalogo de piezas.
-   Generado por admin.html el 6/12/2026, 8:30:57 p. m..
+   Generado por admin.html el 7/12/2026, 8:52:06 p. m..
    Se puede editar a mano respetando el formato.
    =========================================================== */
 
@@ -8,11 +8,11 @@
    colores: opcional, una foto por color; el primero es la foto principal (img).
    medidas: opcional, cada medida con su precio; precio es el de la primera. */
 const PRODUCTOS = [
-  { slug: "andujar", nombre: "Andújar", cat: "azulejos", precio: 150, medida: "Azulejo", img: "andujar.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "andujar", nombre: "Andújar", cat: "azulejos", precio: 150, medida: "Azulejo", img: "andujar.jpg", colores: [{ nombre: "Marrón Pastel", img: "andujar.jpg" }, { nombre: "Amarillo Maiz", img: "andujar-amarillo-maiz-mxdx7xe31.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "aranjuez", nombre: "Aranjuez", cat: "azulejos", precio: 150, medida: "Azulejo", img: "aranjuez.jpg", colores: [{ nombre: "Refencia - Clasico", img: "aranjuez.jpg" }, { nombre: "Clasico", img: "aranjuez-clasico-mxch35311.jpg" }, { nombre: "Negro", img: "aranjuez-negro-mxch35312.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
-  { slug: "florencia", nombre: "Florencia", cat: "azulejos", precio: 150, medida: "Azulejo", img: "florencia.jpg", colores: [{ nombre: "Azul", img: "florencia.jpg" }, { nombre: "Rosa", img: "florencia-rosa-mx9l42jm1.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
-  { slug: "grecco", nombre: "Grecco", cat: "azulejos", precio: 150, medida: "Azulejo", img: "grecco.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
-  { slug: "maria-bonita", nombre: "María Bonita", cat: "azulejos", precio: 150, medida: "Azulejo", img: "maria-bonita.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "florencia", nombre: "Florencia", cat: "azulejos", precio: 150, medida: "Azulejo", img: "florencia.jpg", colores: [{ nombre: "Azul", img: "florencia.jpg" }, { nombre: "Rosa", img: "florencia-rosa-mx9l42jm1.jpg" }, { nombre: "Turquesa Mate", img: "florencia-turquesa-mate-mxdx9x0a2.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "grecco", nombre: "Grecco", cat: "azulejos", precio: 150, medida: "Azulejo", img: "grecco.jpg", colores: [{ nombre: "Marrón Pastel", img: "grecco.jpg" }, { nombre: "Turquesa Mate", img: "grecco-turquesa-mate-mxdxbcam1.jpg" }, { nombre: "Gris", img: "grecco-gris-mxdxbcam2.jpg" }, { nombre: "Rosa", img: "grecco-rosa-mxdxbcam3.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
+  { slug: "maria-bonita", nombre: "María Bonita", cat: "azulejos", precio: 150, medida: "Azulejo", img: "maria-bonita.jpg", colores: [{ nombre: "Amarillo y Rosa", img: "maria-bonita.jpg" }, { nombre: "Celeste", img: "maria-bonita-celeste-mxdxd0oz1.jpg" }, { nombre: "Amarillo maiz y Marrón pastel", img: "maria-bonita-amarillo-maiz-y-marron-pa-mxdxd0oz2.jpg" }], medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "maxima", nombre: "Máxima", cat: "azulejos", precio: 150, medida: "Azulejo", img: "maxima.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "mediterraneo", nombre: "Mediterráneo", cat: "azulejos", precio: 150, medida: "Azulejo", img: "mediterraneo.jpg", medidas: [{ nombre: "10 x 10 cm", precio: 150 }, { nombre: "15 x 15 cm", precio: 270 }] },
   { slug: "primavera", nombre: "Primavera", cat: "azulejos", precio: 270, medida: "Azulejo 15 x 15 cm", img: "primavera.jpg" },
