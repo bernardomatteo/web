@@ -1,6 +1,6 @@
 /* ===========================================================
    Catalogo de piezas.
-   Generado por admin.html el 7/12/2026, 8:52:06 p. m..
+   Generado por admin.html el 7/12/2026, 9:02:36 p. m..
    Se puede editar a mano respetando el formato.
    =========================================================== */
 
