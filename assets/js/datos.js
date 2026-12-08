@@ -24,12 +24,12 @@ const CATEGORIAS = [
   { id: 'hogares', nombre: 'Hogares y Establecimientos' }
 ];
 /* Galeria. coleccion: 'logos' | 'casas' (una pieza puede estar en ambas).
-   Generada por admin-galeria.html el 14/11/2026 18:54. */
+   Generada por admin-galeria.html el 08/12/2026 20:34. */
 const GALERIA = [
   { img: "img-20230812-wa0005.jpg", alt: "Azulejería de autor en interior", coleccion: ["casas"] },
   { img: "posada-manuel-lobo-colonia-mwgtskp5.jpg", alt: "Posada Manuel Lobo - Colonia", coleccion: ["logos"] },
   { img: "logo-ceramico-sobre-azulejos-mwgtninh.jpg", alt: "Logo cerámico sobre azulejos", coleccion: ["logos", "casas"] },
-  { img: "logo-ceramico-institucional-mwgtu5fq.jpg", alt: "Logo cerámico institucional", coleccion: ["logos"] },
+  { img: "logo-ceramico-institucional-mxfc53j6.jpg", alt: "Mural Flores", coleccion: ["casas"] },
   { img: "20240412-092838.jpg", alt: "Logo cerámico en cuerda seca", coleccion: ["logos"] },
   { img: "20240412-203918.jpg", alt: "Logo cerámico a medida", coleccion: ["logos"] },
   { img: "20240412-204923.jpg", alt: "Logo cerámico decorado a mano", coleccion: ["logos"] },

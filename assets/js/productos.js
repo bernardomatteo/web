@@ -1,6 +1,6 @@
 /* ===========================================================
    Catalogo de piezas.
-   Generado por admin.html el 7/12/2026, 9:02:36 p. m..
+   Generado por admin.html el 8/12/2026, 8:32:08 p. m..
    Se puede editar a mano respetando el formato.
    =========================================================== */
 
@@ -22,10 +22,12 @@ const PRODUCTOS = [
   { slug: "candombero", nombre: "Candombero", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "candombero.jpg" },
   { slug: "cuerda-de-candombe", nombre: "Cuerda de Candombe", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "cuerda-de-candombe.jpg" },
   { slug: "faro", nombre: "Faro", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "faro.jpg" },
-  { slug: "peces", nombre: "Peces", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "peces.jpg" },
+  { slug: "peces", nombre: "Peces torres", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "peces.jpg" },
   { slug: "puerto-de-montevideo", nombre: "Puerto de Montevideo", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "puerto-de-montevideo.jpg" },
   { slug: "sombras-mujer-y-caballo", nombre: "Sombras Mujer y Caballo", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "sombras-mujer-y-caballo.jpg" },
   { slug: "escudo-de-uruguay", nombre: "Escudo de Uruguay", cat: "cuadros", precio: 2900, medida: "Cuadro grande", img: "escudo-de-uruguay.jpg" },
   { slug: "sol-uruguayo", nombre: "Sol Uruguayo", cat: "cuadros", precio: 2900, medida: "Cuadro grande", img: "sol-uruguayo.jpg" },
-  { slug: "logo-60x60", nombre: "Logo 60 x 60 centímetros", cat: "logos", precio: 7600, medida: "60 x 60 cm - a pedido", img: "logo-60x60.jpg" }
+  { slug: "peces-2", nombre: "Peces", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "peces-2.jpg", colores: [{ nombre: "Peces marrones", img: "peces-2.jpg" }, { nombre: "Peces rojo", img: "peces-2-peces-rojo-mxfbmd4e1.jpg" }] },
+  { slug: "logo-60x60", nombre: "Logo 60 x 60 centímetros", cat: "logos", precio: 7600, medida: "60 x 60 cm - a pedido", img: "logo-60x60.jpg" },
+  { slug: "mural-flores", nombre: "Mural Flores", cat: "logos", precio: 6000, medida: "Mural 40 x 60 cm", img: "mural-flores.jpg" }
 ];
