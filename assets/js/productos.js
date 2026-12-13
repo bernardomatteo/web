@@ -1,6 +1,6 @@
 /* ===========================================================
    Catalogo de piezas.
-   Generado por admin.html el 8/12/2026, 8:32:08 p. m..
+   Generado por admin.html el 13/12/2026, 8:32:45 p. m..
    Se puede editar a mano respetando el formato.
    =========================================================== */
 
@@ -29,5 +29,6 @@ const PRODUCTOS = [
   { slug: "sol-uruguayo", nombre: "Sol Uruguayo", cat: "cuadros", precio: 2900, medida: "Cuadro grande", img: "sol-uruguayo.jpg" },
   { slug: "peces-2", nombre: "Peces", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "peces-2.jpg", colores: [{ nombre: "Peces marrones", img: "peces-2.jpg" }, { nombre: "Peces rojo", img: "peces-2-peces-rojo-mxfbmd4e1.jpg" }] },
   { slug: "logo-60x60", nombre: "Logo 60 x 60 centímetros", cat: "logos", precio: 7600, medida: "60 x 60 cm - a pedido", img: "logo-60x60.jpg" },
-  { slug: "mural-flores", nombre: "Mural Flores", cat: "logos", precio: 6000, medida: "Mural 40 x 60 cm", img: "mural-flores.jpg" }
+  { slug: "mural-flores", nombre: "Mural Flores", cat: "logos", precio: 6000, medida: "Mural 40 x 60 cm", img: "mural-flores.jpg" },
+  { slug: "mural-naranjo", nombre: "Mural Naranjo", cat: "logos", precio: 6000, medida: "Mural naranjo 30 x 60 cm", img: "mural-naranjo.jpg" }
 ];
