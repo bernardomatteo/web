@@ -24,11 +24,11 @@ const CATEGORIAS = [
   { id: 'hogares', nombre: 'Hogares y Establecimientos' }
 ];
 /* Galeria. coleccion: 'logos' | 'casas' (una pieza puede estar en ambas).
-   Generada por admin-galeria.html el 13/12/2026 20:41. */
+   Generada por admin-galeria.html el 13/12/2026 22:25. */
 const GALERIA = [
   { img: "img-20230812-wa0005.jpg", alt: "Azulejería de autor en interior", coleccion: ["casas"] },
   { img: "posada-manuel-lobo-colonia-mwgtskp5.jpg", alt: "Posada Manuel Lobo - Colonia", coleccion: ["casas"] },
-  { img: "logo-ceramico-sobre-azulejos-mwgtninh.jpg", alt: "Logo cerámico sobre azulejos", coleccion: ["logos", "casas"] },
+  { img: "logo-ceramico-sobre-azulejos-mwgtninh.jpg", alt: "Logo cerámico sobre azulejos", coleccion: ["logos"] },
   { img: "logo-ceramico-institucional-mxfc53j6.jpg", alt: "Mural Flores", coleccion: ["casas"] },
   { img: "20240412-092838.jpg", alt: "Logo cerámico en cuerda seca", coleccion: ["logos"] },
   { img: "20240412-203918.jpg", alt: "Logo cerámico a medida", coleccion: ["logos"] },
@@ -40,12 +40,9 @@ const GALERIA = [
   { img: "vida-silvestre.jpg", alt: "Logo cerámico Vida Silvestre", coleccion: ["logos"] },
   { img: "mural-ceramico-en-espacio-interior-mwgxxxk9.jpg", alt: "Mural cerámico en espacio interior", coleccion: ["casas"] },
   { img: "azulejos-de-autor-en-pared-mwgy0744.jpg", alt: "Azulejos de autor en pared", coleccion: ["casas"] },
-  { img: "20240411-232141.jpg", alt: "Detalle de azulejería artesanal", coleccion: ["casas"] },
   { img: "mural-naranjo-mxmhjc8c.jpg", alt: "Mural Naranjo", coleccion: ["casas"] },
   { img: "azulejeria-en-cocina-mvyiol1w.jpg", alt: "Azulejería en cocina", coleccion: ["casas"] },
-  { img: "panel-ceramico-decorativo-mvyioxur.jpg", alt: "Panel cerámico decorativo", coleccion: ["casas"] },
-  { img: "mural-de-azulejos-a-medida-mvyipo4p.jpg", alt: "Azulejo Aranjuez aplicado en una cocina", coleccion: ["casas"] },
-  { img: "20240416-000418.jpg", alt: "Azulejería de autor aplicada", coleccion: ["casas"] },
+  { img: "azulejeria-de-autor-aplicada-mxmjjd98.jpg", alt: "Azulejería de autor aplicada", coleccion: ["casas"] },
   { img: "20240420-194102.jpg", alt: "Cerámica de autor en arquitectura", coleccion: ["casas"] },
   { img: "20240501-125722.jpg", alt: "Proyecto de azulejería terminado", coleccion: ["casas"] },
   { img: "cultural-alfabeta.jpg", alt: "Trabajo cerámico para Cultural Alfabeta", coleccion: ["casas"] },
