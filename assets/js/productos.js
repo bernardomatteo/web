@@ -1,6 +1,6 @@
 /* ===========================================================
    Catalogo de piezas.
-   Generado por admin.html el 13/12/2026, 10:22:16 p. m..
+   Generado por admin.html el 20/12/2026, 9:44:57 p. m..
    Se puede editar a mano respetando el formato.
    =========================================================== */
 
@@ -21,7 +21,7 @@ const PRODUCTOS = [
   { slug: "cuerda-de-candombe", nombre: "Cuerda de Candombe", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "cuerda-de-candombe.jpg" },
   { slug: "buho", nombre: "Búho", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "buho.jpg" },
   { slug: "mural-flores", nombre: "Mural Flores", cat: "logos", precio: 6000, medida: "Mural 40 x 60 cm", img: "mural-flores.jpg" },
-  { slug: "primavera", nombre: "Primavera", cat: "azulejos", precio: 270, medida: "Azulejo 15 x 15 cm", img: "primavera.jpg" },
+  { slug: "primavera", nombre: "Primavera", cat: "azulejos", precio: 270, medida: "Azulejo 15 x 15 cm", img: "primavera.jpg", colores: [{ nombre: "Kaki y maiz", img: "primavera.jpg" }, { nombre: "Rojo y naranja", img: "primavera-rojo-y-naranja-mxwjymec1.jpg" }] },
   { slug: "escudo-de-uruguay", nombre: "Escudo de Uruguay", cat: "cuadros", precio: 2900, medida: "Cuadro grande", img: "escudo-de-uruguay.jpg" },
   { slug: "candombero", nombre: "Candombero", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "candombero.jpg" },
   { slug: "faro", nombre: "Faro", cat: "cuadros", precio: 1400, medida: "Cuadro cerámico", img: "faro.jpg" },
