@@ -397,6 +397,150 @@
   }
 
   /* ---------------------------------------------------------
+     Portada: categorias, carrusel, obras, cinta y animaciones.
+     Dentro del editor de paginas (la portada se ve en un marco)
+     no se duplican textos ni se animan numeros, para que lo que
+     se guarda sea siempre el texto real.
+     --------------------------------------------------------- */
+  const enEditor = window.self !== window.top;
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Una tarjeta por categoria con piezas, con la foto de su primera pieza.
+  function iniciarCategorias() {
+    const lista = $('#categorias-portada');
+    if (!lista) return;
+    lista.innerHTML = CATEGORIAS.filter(c => c.id !== 'todos').map(c => {
+      const piezas = PRODUCTOS.filter(p => p.cat === c.id);
+      if (!piezas.length) return '';
+      return '<li><a class="categoria" href="tienda.html?cat=' + c.id + '">' +
+        '<img src="assets/img/productos/' + piezas[0].img + '" alt="" loading="lazy" width="600" height="600">' +
+        '<span class="categoria-texto"><strong>' + c.nombre + '</strong>' +
+        '<span>' + piezas.length + (piezas.length === 1 ? ' pieza' : ' piezas') + '</span></span>' +
+      '</a></li>';
+    }).join('');
+  }
+
+  // Carruseles: la pista se desliza (con el dedo, la rueda o las flechas).
+  function iniciarCarruseles() {
+    $$('.carrusel').forEach(car => {
+      const pista = $('.carrusel-pista', car);
+      const ant = $('.carrusel-flecha.ant', car);
+      const sig = $('.carrusel-flecha.sig', car);
+      if (!pista || !ant || !sig) return;
+
+      const paso = () => {
+        const item = pista.firstElementChild;
+        const ancho = item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(pista).columnGap || 0) : pista.clientWidth;
+        return Math.max(ancho, Math.floor(pista.clientWidth / ancho) * ancho);
+      };
+      const actualizar = () => {
+        const max = pista.scrollWidth - pista.clientWidth - 2;
+        ant.disabled = pista.scrollLeft <= 2;
+        sig.disabled = pista.scrollLeft >= max;
+        car.classList.toggle('sin-desborde', max <= 0);
+      };
+      ant.addEventListener('click', () => pista.scrollBy({ left: -paso(), behavior: sinMovimiento ? 'auto' : 'smooth' }));
+      sig.addEventListener('click', () => pista.scrollBy({ left: paso(), behavior: sinMovimiento ? 'auto' : 'smooth' }));
+      pista.addEventListener('scroll', actualizar, { passive: true });
+      window.addEventListener('resize', actualizar);
+      // Las tarjetas se dibujan despues (o se vuelven a dibujar desde el editor).
+      new MutationObserver(actualizar).observe(pista, { childList: true });
+      actualizar();
+    });
+  }
+
+  // Tira de obras instaladas que avanza sola; al tocar una foto se amplia.
+  function iniciarObras() {
+    const tira = $('#obras-tira');
+    if (!tira || typeof GALERIA === 'undefined') return;
+    const fotos = GALERIA.filter(g => g.coleccion.length).slice(0, 16);
+    if (!fotos.length) return;
+
+    const items = (copia) => fotos.map((g, i) =>
+      '<button type="button" class="obra" data-obra="' + i + '"' +
+        (copia ? ' tabindex="-1" aria-hidden="true"' : ' aria-label="Ampliar: ' + g.alt + '"') + '>' +
+        '<img src="assets/img/galeria/' + g.img + '" alt="' + (copia ? '' : g.alt) + '" loading="lazy">' +
+      '</button>'
+    ).join('');
+
+    const anima = !sinMovimiento && !enEditor;
+    // Para que el movimiento no tenga corte, la tira se repite una vez.
+    tira.innerHTML = '<div class="obras-pista' + (anima ? ' anima' : '') + '" style="--obras:' + fotos.length + '">' +
+      items(false) + (anima ? items(true) : '') + '</div>';
+
+    tira.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-obra]');
+      if (!b) return;
+      imagenesActivas = fotos;
+      abrirLightbox(Number(b.dataset.obra));
+    });
+  }
+
+  // La cinta de valores se repite para que corra sin corte.
+  function iniciarCinta() {
+    const pista = $('.cinta-pista');
+    if (!pista || enEditor || sinMovimiento) return;
+    const grupo = $('.cinta-grupo', pista);
+    const copia = grupo.cloneNode(true);
+    copia.setAttribute('aria-hidden', 'true');
+    $$('[data-editable]', copia).forEach(el => el.removeAttribute('data-editable'));
+    copia.removeAttribute('data-editable');
+    pista.appendChild(copia);
+    pista.classList.add('anima');
+  }
+
+  // Los numeros de "30 años de taller" cuentan desde cero al aparecer.
+  function iniciarContadores() {
+    if (enEditor || sinMovimiento || !('IntersectionObserver' in window)) return;
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        obs.unobserve(e.target);
+        contar(e.target);
+      });
+    }, { threshold: 0.6 });
+    $$('.dato strong').forEach(el => {
+      if (/^\D*\d[\d.]*\D*$/.test(el.textContent.trim())) obs.observe(el);
+    });
+  }
+
+  function contar(el) {
+    const original = el.textContent;
+    const m = original.trim().match(/^(\D*)([\d.]+)(\D*)$/);
+    const final = parseInt(m[2].replace(/\./g, ''), 10);
+    const dur = 1400;
+    const t0 = performance.now();
+    const cuadro = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const valor = Math.round(final * (1 - Math.pow(1 - k, 3)));
+      el.textContent = k < 1 ? m[1] + valor.toLocaleString('es-UY') + m[3] : original;
+      if (k < 1) requestAnimationFrame(cuadro);
+    };
+    requestAnimationFrame(cuadro);
+  }
+
+  // Tarjetas y fotos aparecen suavemente al llegar a ellas.
+  function iniciarRevelado() {
+    if (enEditor || sinMovimiento || !('IntersectionObserver' in window)) return;
+    const objetivos = $$('.categorias li, .tarjeta, .bloque-media, .grilla-galeria');
+    if (!objetivos.length) return;
+    document.documentElement.classList.add('con-revelado');
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('revelado');
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    objetivos.forEach(el => {
+      const hermanos = Array.from(el.parentElement.children);
+      el.style.setProperty('--retraso', (hermanos.indexOf(el) % 4) * 90 + 'ms');
+      el.classList.add('revelar');
+      obs.observe(el);
+    });
+  }
+
+  /* ---------------------------------------------------------
      Galeria con filtros y lightbox
      --------------------------------------------------------- */
   let imagenesActivas = [];
@@ -516,6 +660,12 @@
     iniciarGaleria();
     iniciarLightbox();
     iniciarFormulario();
+    iniciarCategorias();
+    iniciarCarruseles();
+    iniciarObras();
+    iniciarCinta();
+    iniciarContadores();
+    iniciarRevelado();
 
     const anio = $('#anio');
     if (anio) anio.textContent = String(new Date().getFullYear());

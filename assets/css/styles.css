@@ -230,7 +230,7 @@ li { margin-bottom: .35em; }
   background: rgba(253, 215, 154, .16); border: 1px solid rgba(253, 215, 154, .4);
   color: var(--arena); font-size: .84rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
 }
-.hero-mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hero-mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; }
 .hero-mosaico img {
   border-radius: var(--radio); aspect-ratio: 1; object-fit: cover;
   box-shadow: var(--sombra-alta);
@@ -596,4 +596,167 @@ body.sin-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
+}
+
+/* ===========================================================
+   Portada dinamica: entrada del hero, cinta, categorias,
+   carrusel de piezas, tira de obras y apariciones.
+   =========================================================== */
+
+/* ---------- Hero: entrada y azulejos que flotan ---------- */
+@keyframes subir { from { opacity: 0; transform: translateY(22px); } }
+@keyframes aparecer-azulejo { from { opacity: 0; scale: .82; } }
+@keyframes flotar { 50% { translate: 0 -10px; } }
+
+.hero-grid > div:first-child > * { animation: subir .8s ease backwards; }
+.hero-grid > div:first-child > :nth-child(2) { animation-delay: .12s; }
+.hero-grid > div:first-child > :nth-child(3) { animation-delay: .24s; }
+.hero-grid > div:first-child > :nth-child(4) { animation-delay: .36s; }
+
+.hero-mosaico img {
+  animation: aparecer-azulejo .9s cubic-bezier(.2, .8, .3, 1.15) backwards, flotar 7s ease-in-out infinite;
+}
+.hero-mosaico img:nth-child(1) { animation-delay: .15s, 0s; }
+.hero-mosaico img:nth-child(2) { animation-delay: .3s, -1.8s; }
+.hero-mosaico img:nth-child(3) { animation-delay: .45s, -3.5s; }
+.hero-mosaico img:nth-child(4) { animation-delay: .6s, -5.2s; }
+
+/* ---------- Cinta de valores ---------- */
+.cinta {
+  background: var(--terracota); color: #fff; overflow: hidden;
+  padding: 15px 0; font-weight: 600; font-size: 1rem;
+}
+.cinta-pista { display: flex; justify-content: center; }
+.cinta-grupo {
+  display: flex; flex-wrap: wrap; justify-content: center; row-gap: 6px;
+  list-style: none; margin: 0; padding: 0;
+}
+.cinta-grupo li { display: flex; align-items: center; margin: 0; padding: 0 26px; white-space: nowrap; }
+.cinta-grupo li::before {
+  content: ""; width: 9px; height: 9px; margin-right: 26px; flex: none;
+  background: var(--arena); transform: rotate(45deg); border-radius: 1px;
+}
+.cinta-pista.anima { width: max-content; justify-content: flex-start; animation: cinta 48s linear infinite; }
+.cinta-pista.anima .cinta-grupo { flex-wrap: nowrap; }
+.cinta:hover .cinta-pista.anima { animation-play-state: paused; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* ---------- Categorias ---------- */
+.categorias {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.categorias li { margin: 0; }
+.categoria {
+  position: relative; display: block; aspect-ratio: 1; overflow: hidden;
+  border-radius: var(--radio); box-shadow: var(--sombra); color: #fff;
+  transition: box-shadow var(--trans);
+}
+.categoria img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.categoria::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(28, 26, 24, .85) 0%, rgba(28, 26, 24, .25) 45%, transparent 70%);
+}
+.categoria-texto { position: absolute; left: 22px; right: 76px; bottom: 20px; z-index: 1; line-height: 1.3; }
+.categoria-texto strong { display: block; font-size: 1.4rem; color: #fff; }
+.categoria-texto span { font-size: .92rem; color: rgba(255, 255, 255, .82); }
+.categoria::before {
+  content: "\203A"; position: absolute; right: 20px; bottom: 22px; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--terracota); color: #fff; font-size: 1.7rem; line-height: 1; padding-bottom: 4px;
+  transition: transform var(--trans), background var(--trans);
+}
+.categoria:hover { color: #fff; box-shadow: var(--sombra-alta); }
+.categoria:hover img { transform: scale(1.07); }
+.categoria:hover::before { transform: translateX(4px); background: var(--terracota-osc); }
+
+@media (max-width: 600px) {
+  .categorias {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 -16px; padding: 0 16px; scroll-padding-inline: 16px;
+  }
+  .categorias::-webkit-scrollbar { display: none; }
+  .categorias li { scroll-snap-align: start; }
+}
+
+/* ---------- Carrusel de piezas ---------- */
+.carrusel { position: relative; }
+.carrusel-pista.grilla-productos {
+  grid-template-columns: none; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * 26px) / 4);
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 8px 4px 16px; margin: -8px -4px -16px; scroll-padding-inline: 4px;
+}
+.carrusel-pista::-webkit-scrollbar { display: none; }
+.carrusel-pista > li { scroll-snap-align: start; }
+.carrusel-flecha {
+  position: absolute; top: 34%; z-index: 2; transform: translateY(-50%);
+  width: 50px; height: 50px; border-radius: 50%; border: 0; padding: 0 0 4px;
+  background: #fff; color: var(--tinta); box-shadow: var(--sombra-alta);
+  font-size: 2rem; line-height: 1; cursor: pointer;
+  transition: opacity var(--trans), background var(--trans), color var(--trans);
+}
+.carrusel-flecha:hover { background: var(--terracota); color: #fff; }
+.carrusel-flecha.ant { left: -22px; }
+.carrusel-flecha.sig { right: -22px; }
+.carrusel-flecha:disabled { opacity: 0; pointer-events: none; }
+.carrusel.sin-desborde .carrusel-flecha { display: none; }
+@media (max-width: 1280px) {
+  .carrusel-flecha.ant { left: 6px; }
+  .carrusel-flecha.sig { right: 6px; }
+}
+@media (max-width: 960px) {
+  .carrusel-pista.grilla-productos { grid-auto-columns: calc((100% - 2 * 26px) / 3); }
+}
+@media (max-width: 720px) {
+  .carrusel-pista.grilla-productos { grid-auto-columns: 46%; gap: 16px; }
+  .carrusel-flecha { display: none; }
+}
+@media (max-width: 480px) {
+  .carrusel-pista.grilla-productos { grid-auto-columns: 76%; }
+}
+
+/* ---------- Tira de obras instaladas ---------- */
+.obras { overflow: hidden; }
+.obras-tira { overflow-x: auto; scrollbar-width: none; }
+.obras-tira::-webkit-scrollbar { display: none; }
+.obras-pista { display: flex; align-items: center; gap: 16px; width: max-content; padding: 10px 16px; }
+.obras-pista.anima { padding: 10px 0; animation: desfile calc(var(--obras) * 4.5s) linear infinite; }
+.obras-tira:has(.anima) { overflow: hidden; }
+.obras-tira:hover .obras-pista.anima,
+.obras-tira:focus-within .obras-pista.anima { animation-play-state: paused; }
+@keyframes desfile { to { transform: translateX(calc(-50% - 8px)); } }
+.obra {
+  flex: none; width: 280px; aspect-ratio: 1; padding: 0; border: 0; overflow: hidden;
+  border-radius: var(--radio); background: var(--crema); box-shadow: var(--sombra); cursor: zoom-in;
+}
+.obra:nth-child(even) { width: 236px; aspect-ratio: 4 / 5; }
+.obra img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.obra:hover img { transform: scale(1.06); }
+@media (max-width: 600px) {
+  .obra { width: 210px; }
+  .obra:nth-child(even) { width: 180px; }
+}
+
+/* ---------- Apariciones al hacer scroll ---------- */
+.con-revelado .revelar {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .7s ease var(--retraso, 0ms), transform .7s ease var(--retraso, 0ms);
+}
+.con-revelado .revelar.revelado { opacity: 1; transform: none; }
+
+/* ---------- WhatsApp: un pulso suave para que se note ---------- */
+.wa-flotante::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%;
+  background: var(--whatsapp); animation: pulso 3s ease-out infinite;
+}
+@keyframes pulso {
+  0% { transform: scale(1); opacity: .5; }
+  70%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid > div:first-child > *, .hero-mosaico img,
+  .cinta-pista, .obras-pista, .wa-flotante::before { animation: none !important; }
 }

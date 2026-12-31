@@ -84,14 +84,43 @@
     </div>
   </section>
 
-  <!-- ===== Productos destacados ===== -->
+  <!-- ===== Cinta de valores ===== -->
+  <div class="cinta" aria-label="Lo que distingue al taller">
+    <div class="cinta-pista">
+      <ul class="cinta-grupo">
+        <li data-editable="cinta-1">Pintado a mano pieza por pieza</li>
+        <li data-editable="cinta-2">Técnica tradicional de cuerda seca</li>
+        <li data-editable="cinta-3">Diseños propios y a medida</li>
+        <li data-editable="cinta-4">Apto piso y pared (PEI 4)</li>
+        <li data-editable="cinta-5">Taller en Montevideo desde 1995</li>
+        <li data-editable="cinta-6">Clases presenciales para niños y adultos</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== Categorias ===== -->
   <section class="seccion">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2 data-editable="categorias-titulo">Explorá la colección</h2>
+        <p data-editable="categorias-texto">Elegí por dónde empezar: cada categoría reúne piezas hechas y decoradas en el taller.</p>
+      </div>
+      <ul class="categorias" id="categorias-portada"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Productos destacados ===== -->
+  <section class="seccion seccion-crema">
     <div class="contenedor">
       <div class="titulo-seccion">
         <h2 data-editable="destacados-titulo">Lo que creamos en el taller</h2>
         <p data-editable="destacados-texto">Azulejos de 10 x 10 cm, cuadros cerámicos y piezas de gran formato, todos decorados a mano pieza por pieza.</p>
       </div>
-      <ul class="grilla-productos" id="grilla-destacados" data-slugs="aranjuez,florencia,maxima,mural-flores,sol-uruguayo,cuerda-de-candombe,mediterraneo,escudo-de-uruguay"></ul>
+      <div class="carrusel">
+        <ul class="grilla-productos carrusel-pista" id="grilla-destacados" data-slugs="aranjuez,florencia,maxima,mural-flores,sol-uruguayo,cuerda-de-candombe,mediterraneo,escudo-de-uruguay"></ul>
+        <button type="button" class="carrusel-flecha ant" aria-label="Ver piezas anteriores">&lsaquo;</button>
+        <button type="button" class="carrusel-flecha sig" aria-label="Ver más piezas">&rsaquo;</button>
+      </div>
       <p class="centrado" style="margin-top:38px">
         <a class="btn btn-borde" href="tienda.html">Ver toda la colección</a>
       </p>
@@ -99,7 +128,7 @@
   </section>
 
   <!-- ===== Técnica ===== -->
-  <section class="seccion seccion-crema">
+  <section class="seccion">
     <div class="contenedor">
       <div class="titulo-seccion">
         <h2 data-editable="tecnica-titulo">La técnica de la cuerda seca</h2>
@@ -129,6 +158,20 @@
         </article>
       </div>
     </div>
+  </section>
+
+  <!-- ===== Obras instaladas ===== -->
+  <section class="seccion seccion-crema obras">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2 data-editable="obras-titulo">Obras que ya viven en casas y comercios</h2>
+        <p data-editable="obras-texto">Murales, frentes y numeraciones instalados en hogares y establecimientos. Tocá una foto para verla en grande.</p>
+      </div>
+    </div>
+    <div class="obras-tira" id="obras-tira"></div>
+    <p class="centrado" style="margin-top:34px">
+      <a class="btn btn-borde" href="galeria.html">Ver la galería completa</a>
+    </p>
   </section>
 
   <!-- ===== Proyectos a medida ===== -->

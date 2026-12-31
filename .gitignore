@@ -17,6 +17,9 @@ assets/js/admin-portada.js
 assets/js/admin-galeria.js
 administrar.bat
 admin-servidor.py
+admin-lanzador.pyw
+admin-icono.ico
+assets/js/admin-publicar.js
 publicar.bat
 productos-respaldo-*.js
 
