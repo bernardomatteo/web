@@ -24,7 +24,7 @@ const CATEGORIAS = [
   { id: 'hogares', nombre: 'Hogares y Establecimientos' }
 ];
 /* Galeria. coleccion: 'logos' | 'casas' (una pieza puede estar en ambas).
-   Generada por admin-galeria.html el 31/12/2026 12:19. */
+   Generada por admin-galeria.html el 31/12/2026 12:26. */
 const GALERIA = [
   { img: "img-20230812-wa0005.jpg", alt: "Azulejería de autor en interior", coleccion: ["casas"] },
   { img: "posada-manuel-lobo-colonia-mwgtskp5.jpg", alt: "Posada Manuel Lobo - Colonia", coleccion: ["casas"] },
